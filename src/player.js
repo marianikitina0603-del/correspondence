@@ -300,6 +300,13 @@ function chatEngine() {
       typing.replaceChildren();
       note.textContent = 'Конец переписки';
     }
+    function readingDelay(event) {
+      if (event.type === 'reaction') return event.duration || 650;
+      if (event.type === 'typing' || event.type === 'delete') return 500;
+      if (event.type === 'photo') return 2800;
+      const words = (event.text || '').trim().split(/\s+/u).filter(Boolean).length;
+      return Math.min(8000, Math.max(1400, 700 + words * 250));
+    }
     function step() {
       if (!available()) return;
       const event = events[state.cursor];
@@ -323,7 +330,7 @@ function chatEngine() {
         else jump.hidden = false;
         if (state.pending) return;
         if (state.cursor === events.length) { finished(); return; }
-        schedule(event.type === 'reaction' && event.duration ? event.duration : (event.text || '').length > 125 ? 900 : 350, step);
+        schedule(readingDelay(event), step);
       });
     }
     function restart() {
