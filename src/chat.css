@@ -71,7 +71,7 @@ body.standalone #app { padding-top:16px; }
 .chat-brand { display:flex; gap:12px; align-items:center; min-width:0; overflow-wrap:anywhere; }
 .chat-brand h1 { font-family:Georgia,serif; font-size:clamp(1.3rem,4vw,1.9rem); }
 .chat-symbol { background:var(--forest); color:#ffe5a7; flex:0 0 42px; height:42px; border-radius:15px; display:grid; place-items:center; font-size:1.5rem; }
-.chat-controls { display:flex; gap:6px; flex-wrap:wrap; }
+.chat-controls { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
 .settings { position:relative; }
 .settings-menu { position:absolute; right:0; top:calc(100% + 6px); background:var(--paper); padding:12px; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); width:min(245px,78vw); display:grid; gap:7px; }
 .settings-menu label { display:flex; gap:9px; align-items:center; min-height:40px; }
